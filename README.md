@@ -136,4 +136,9 @@ Use protected 18650 cells and charge them outside the robot. Take them out if it
 
 <img width="650" height="400" alt="Screenshot 2026-11-09 at 3 25 55 PM" src="https://github.com/user-attachments/assets/4c664efe-1f33-4ec2-8af6-f183e07e4383" />
 
+5. Improvised the robot with the help of grabCad
+
+<img width="1512" height="921" alt="Screenshot 2026-11-15 at 6 31 28 PM" src="https://github.com/user-attachments/assets/e7759682-b94a-4327-aeeb-04bda3552ccf" />
+
+
 
