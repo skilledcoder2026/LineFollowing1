@@ -1,0 +1,31 @@
+Component,Qty,Unit price (USD),Line total (USD),Purpose,Link
+"Arduino Nano (CH340, soldered)",1,2.37,2.37,Main controller that reads the sensors and runs the steering code,https://probots.co.in/arduino-nano-v3-atmega328p-ch340-mini-usb.html
+Mini-USB cable for the Nano (1 m),1,0.44,0.44,Uploads code and powers the Nano on the bench,https://robocraze.com/products/mini-usb-cable-1-metre
+5-channel IR sensor array (TCRT5000L),1,1.63,1.63,Looks at the floor to tell the black line from the white surface,https://zbotic.in/product/tcrt5000l-5-channel-tracking-sensor-tracking-module-infrared-sensor/
+TB6612FNG motor driver module,1,1.6,1.6,Drives the left and right motors with little wasted power,https://robocraze.com/products/tb6612fng-dual-dc-motor-driver
+TT gear motor with 65 mm rubber wheel,2,2.59,5.18,Two-wheel drive; the robot steers by running one wheel faster than the other,https://colgroad.com/product/tt-gear-motor-with-65mm-rubber-wheel
+Metal ball caster,1,0.4,0.4,Third support point so the robot stays level,https://robocraze.com/products/metal-ball-omni-directional-caster-wheel
+"Adjustable buck converter (MP1584, 3A)",1,0.62,0.62,"Steps the battery down to a steady 5V for the Nano, driver logic and sensors",https://www.rytronics.in/product/mini-mp1584-dc-dc-3a-adjustable-buck-module/
+"Sub-miniature toggle switch, 3A (pack of 5)",1,0.72,0.72,Main on/off switch on the battery positive wire,https://robocraze.com/products/sub-miniature-toggle-switchpack-of-5
+"18650 Li-ion cell, 2600 mAh",2,1.5,3.0,Battery cells wired in series (about 7.4V),https://robocraze.com/products/3-7v-2600mah-18650-battery
+2-slot 18650 holder (series wiring),1,0.41,0.41,Holds the two 18650 cells,https://stemvolt.in/product/2-slot-18650-lithium-battery-holder/
+2-bay 18650 charger,1,2.59,2.59,Charges the cells outside the robot,https://www.amazon.in/Rechargeable-Lithium-Batteries-Capacity-Charging/dp/B0HPKNXB1Y
+"Capacitor kit (470 uF, 100 uF, 0.1 uF)",1,2.07,2.07,"Smooths the motor supply and 5V line, and suppresses motor noise",https://www.theengineerstore.in/products/orange-500pcs-0-1uf-1000uf-plug-in-electrolytic-capacitor-kit
+Breadboard (400 points),1,0.73,0.73,Test the wiring before soldering,https://probots.co.in/breadboard-for-electronics-solderless-prototyping-400-points.html
+"Jumper wires, male to male, 40 pcs",1,0.62,0.62,Temporary connections while testing,https://probots.co.in/male-to-male-jumper-wires-40-pcs-20-cm.html
+"Silicone wire 22AWG (red, 2 m)",1,0.37,0.37,Positive power and motor wiring,https://zbotic.in/product/22awg-extrasoft-silicone-wirecolor-red-pack-of-2/
+"Silicone wire 22AWG (black, 2 m)",1,0.37,0.37,Ground and motor wiring,https://zbotic.in/product/22awg-extrasoft-silicone-wirecolor-red-pack-of-2/
+"Male header pins, 1x40",1,0.21,0.21,Pins for modules that come without them,https://www.theengineerstore.in/products/40x1-pin-2-54mm-pitch-male-berg-strip
+M3 x 10 mm screws,1,1.04,1.04,"Mounts motors, caster and boards on the chassis",https://www.amazon.in/Rpi-shop-Phillip-Phillips-Quantity/dp/B08FG7DL3T/
+M3 x 16 mm screws,1,1.04,1.04,Holds the sensor bar on its standoffs,https://www.amazon.in/Rpi-shop-tensile-Machine-Quantity/dp/B07XY5YXKD
+"M3 nylon standoffs, 15 mm (pack of 20)",1,1.24,1.24,Hangs the sensor bar under the front shelf,https://xbotics.in/product/m3-x-15mm-nylon-hex-standoff-spacer-pack-20/
+"Nylon cable ties, 100 mm",10,0.52,5.2,Holds the battery holder and the motors,https://probots.co.in/100mm-length-2-5mm-width-nylon-cable-tie-tag-white.html
+Heat shrink tubing set,1,4.54,4.54,Insulates soldered joints,https://zbotic.in/product/colorful-heat-shrink-tubing-insulation-set-168pcs/
+"PLA filament, 1.75 mm, 1 kg",1,6.22,6.22,Material for the 3D-printed chassis,https://www.theengineerstore.in/products/1-75mm-natural-pla-filament-1kg
+Black PVC electrical tape,1,0.15,0.15,The line the robot follows,https://quartzcomponents.com/products/insulation-electrical-tape-black
+"White foam board, A2",1,3.11,3.11,The track surface,https://justkraft.com/product/a2-white-foam-board--5mm-thick--1654-x-2339-inches--fb5mm-a2
+Digital multimeter (DT830D),1,1.85,1.85,Sets the buck converter to 5V and checks for shorts,https://robocraze.com/products/digital-multimeter
+"Soldering iron kit (iron, stand, solder, wick)",1,5.17,5.17,Joins wires and header pins,https://robocraze.com/products/noel-7-in-1-soldering-iron-kit-25w-gold
+Digital vernier caliper,1,6.93,6.93,Measures every part before finalising the CAD,https://robocraze.com/products/gripx-digital-vernier-caliper-electronic-measuring-tool
+Shipping from several shops (estimate),1,6.00,6.00,Delivery cost from several shops,
+TOTAL,,,65.82,,
