@@ -1,3 +1,6 @@
+<img width="729" height="455" alt="circuit_diagram" src="https://github.com/user-attachments/assets/0346d820-ff8f-4404-a4d7-b3289c33479e" />
+
+
 <img width="650" height="400" alt="Screenshot 2026-11-09 at 3 22 18 PM" src="https://github.com/user-attachments/assets/ca16a32d-f2d2-44be-b5b8-f57f666948a5" />
 
 <img width="650" height="400" alt="Screenshot 2026-11-09 at 3 23 04 PM" src="https://github.com/user-attachments/assets/82b3c079-711e-41cf-8720-c32c165198f1" />
