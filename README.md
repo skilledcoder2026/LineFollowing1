@@ -95,10 +95,10 @@ How the chassis was made:
 
 <img width="1512" height="921" alt="Screenshot 2026-11-15 at 6 31 28 PM" src="https://github.com/user-attachments/assets/e7759682-b94a-4327-aeeb-04bda3552ccf" />
 
-### What is from GrabCAD
- 1. The wheels
- 2. The Motors
- 3. Battery Holder 
+### What is mine and what is from GrabCAD
+
+Designed by me: the base plate, motor rails, pockets, battery strap slots, sensor shelf and sensor bar.
+From GrabCAD: MOTORS , TIRES , Battery Holder
 
 ### How parts are attached
 - Motors: held to the rails with cable ties through the rail slots.
