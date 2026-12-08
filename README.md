@@ -72,7 +72,7 @@ Files are in the `CAD/` folder:
 
 | File | What it is |
 |---|---|
-| `chassis.f3d` | Fusion 360 source with the parameters table |
+| `chassis_v1.f3d` | Fusion 360 source with the parameters table |
 | `chassis.step` | Printable chassis only |
 | `chassis_assembly.step` | Chassis plus dummy boxes for the electronics, motors, wheels and battery |
 | `chassis.stl` | Mesh for the slicer |
@@ -109,7 +109,7 @@ From GrabCAD: MOTORS , TIRES , Battery Holder
 ## Assembly guide
 This is the order I plan to build it in. I haven't done it yet, so it may change.
 
-1. Measure every part with calipers and compare the numbers with the parameters in the Fusion file.
+1. Measure every part with calipers and compare the numbers with the parameters in the Fusion file(estimate depending on the sizes of part ).
 2. Print the chassis and check that the motors fit between the rails.
 3. Solder wires to the motors and put a 0.1 uF capacitor across each one.
 4. Fit the motors, the wheels and the caster.
