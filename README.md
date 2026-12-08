@@ -3,7 +3,7 @@
 A two-wheel robot that follows a black line on the floor by itself. An Arduino Nano reads 5 infrared sensors under the front of the robot. Depending on which sensors see the line, it speeds up one wheel and slows the other through a TB6612FNG motor driver, so the robot steers back onto the track.
 
 ## Why I made this
-I picked a line follower because it needs all three parts of a robot at once: a body, wiring and code. I had only used them separately before. I wanted to design the chassis myself in Fusion 360 so every motor, board and battery has a place that I measured, instead of using a ready-made kit.
+I picked a line follower because it needs all three parts of a robot at once: a body, wiring and code. I had only used them separately before. I wanted to design the chassis myself in Fusion 360 so every motor, board and battery has a place that I planned from datasheets and product pages , instead of using a ready-made kit.
 
 ## Status
 CAD, circuit plan and code are done. The robot is not built yet and the code has not run on real hardware, so every number in the code is a starting guess. I will update this section after the first test.
@@ -78,7 +78,7 @@ Files are in the `CAD/` folder:
 | `chassis.stl` | Mesh for the slicer |
 
 How the chassis was made:
-1. A dummy box for each part, driven by a parameters table, measured with calipers.
+1. A dummy box for each part, driven by a parameters table , sized from datasheets and product pages.
 2. Base plate and motor rails.
 3. Sensor shelf, caster holes, pockets for the Nano and driver, battery strap slots.
 4. Wheels and sensor bar added, interference check shows no overlaps.
