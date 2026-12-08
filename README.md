@@ -1,56 +1,37 @@
 # Line Following Robot
 
-A small two-wheel robot that follows a black line on the floor by itself. At first it sounded like a simple beginner project, but I wanted to design the whole thing myself: the body, the wiring and the code. An Arduino Nano reads a row of 5 infrared sensors under the front of the robot. Based on which sensors see the line, it speeds up one wheel and slows the other through a TB6612FNG motor driver, so the robot steers back onto the track. The body is a plate I designed in Fusion 360 for 3D printing. I'm building it to learn how CAD, electronics and code work together on a small robot.
+A two-wheel robot that follows a black line on the floor by itself. An Arduino Nano reads 5 infrared sensors under the front of the robot. Depending on which sensors see the line, it speeds up one wheel and slows the other through a TB6612FNG motor driver, so the robot steers back onto the track.
+
+## Why I made this
+I picked a line follower because it needs all three parts of a robot at once: a body, wiring and code. I had only used them separately before. I wanted to design the chassis myself in Fusion 360 so every motor, board and battery has a place that I measured, instead of using a ready-made kit.
 
 ## Status
-The CAD, the circuit plan and the code are done. The robot is not built yet and the code has not run on real hardware, so every number in the code is a starting guess.
+CAD, circuit plan and code are done. The robot is not built yet and the code has not run on real hardware, so every number in the code is a starting guess. I will update this section after the first test.
 
-## Built With
+## How to use it
+1. Print `CAD/chassis.stl` (PLA, 0.2 mm layers, no supports needed for the plate).
+2. Build and wire it using the assembly guide and pin map below.
+3. Open `CODE/line_follower.ino` in the Arduino IDE, pick Board: Arduino Nano and the right port, and upload.
+4. Tape a black line (electrical tape) on a white surface, put the robot on it with the sensors over the line, and switch it on.
+5. If it wobbles or leaves the line, follow the Calibration section.
+
+## Built with
 - Arduino Nano (CH340 clone)
 - 5-channel TCRT5000 IR sensor array
 - TB6612FNG motor driver module
 - 2 TT gear motors with 65 mm wheels
-- 2 x 18650 cells with a buck converter for 5V
+- 2 x 18650 cells and an MP1584 buck converter for 5V
 - Fusion 360 for the chassis, Arduino IDE for the code
 
-## Bill Of Materials
+## Bill of materials
+Full list with prices, links and the total cost is in [`BOM.csv`](BOM.csv).
 
-| Component | Qty | Purpose | Purchase link |
-|---|---|---|---|
-| Arduino Nano (CH340, soldered) | 1 | Main controller: reads the sensors, runs the steering code, drives the motor driver | https://roboway.in/shop/arduino-nano-v3-0-development-board-ch340-clone-compatible-model-soldered |
-| Mini-USB cable for the Nano | 1 | Uploads code and powers the board on the bench | https://robocraze.com/products/mini-usb-cable-1-metre |
-| 5-channel IR sensor array (TCRT5000L) | 1 | Looks down at the floor to tell the black line from the white surface | https://roboway.in/shop/tcrt5000l-5-channel-tracking-sensor-tracking-module-infrared-sensor |
-| TB6612FNG motor driver module | 1 | Drives the left and right motors and wastes far less power than an L298N | https://roboway.in/shop/tb6612fng-dual-motor-driver-module-1a-for-arduino |
-| TT gear motor with 65 mm rubber wheel | 2 | Two-wheel drive, the robot steers by running one wheel faster than the other | https://colgroad.com/product/tt-gear-motor-with-65mm-rubber-wheel |
-| Metal ball caster | 1 | Third support point at the back so the robot balances | https://robocraze.com/products/metal-ball-omni-directional-caster-wheel |
-| Adjustable buck converter (MP1584, 3A) | 1 | Steps the battery down to a steady 5V for the Arduino, driver logic and sensors | https://www.rytronics.in/product/mini-mp1584-dc-dc-3a-adjustable-buck-module/ |
-| Sub-miniature SPDT toggle switch, 3A (pack of 5) | 1 | Main on/off switch on the battery positive wire | https://robocraze.com/products/sub-miniature-toggle-switchpack-of-5 |
-| 18650 Li-ion cell, 2600 mAh | 2 | Battery pack in series (2S, about 7.4V) | https://robocraze.com/products/3-7v-2600mah-18650-battery |
-| 2-slot 18650 holder (series wiring) | 1 | Holds the two cells | https://stemvolt.in/product/2-slot-18650-lithium-battery-holder/ |
-| 2-bay 18650 charger | 1 | Charges the cells outside the robot | https://www.amazon.in/Rechargeable-Lithium-Batteries-Capacity-Charging/dp/B0HPKNXB1Y |
-| Capacitor kit (needs 470 uF, 100 uF and 0.1 uF) | 1 | 470 uF on the motor supply, 100 uF on the 5V line, 0.1 uF on the 5V line and across each motor | https://www.theengineerstore.in/products/orange-500pcs-0-1uf-1000uf-plug-in-electrolytic-capacitor-kit |
-| Breadboard (400 points) | 1 | Test the wiring before soldering | https://probots.co.in/breadboard-for-electronics-solderless-prototyping-400-points.html |
-| Jumper wires, male to male, 40 pcs | 1 | Test wiring | https://probots.co.in/male-to-male-jumper-wires-40-pcs-20-cm.html |
-| Silicone wire 22AWG (buy red and black) | 1 | Power and motor wiring | https://zbotic.in/product/22awg-extrasoft-silicone-wirecolor-red-pack-of-2/ |
-| Male header pins, 1x40 | 1 strip | For modules that come without pins | https://www.theengineerstore.in/products/40x1-pin-2-54mm-pitch-male-berg-strip |
-| M3 x 10 mm screws | 1 pack | Motors, caster and boards on the chassis | https://www.amazon.in/Rpi-shop-Phillip-Phillips-Quantity/dp/B08FG7DL3T/ |
-| M3 x 16 mm screws | 1 pack | Sensor bar standoffs | https://www.amazon.in/Rpi-shop-tensile-Machine-Quantity/dp/B07XY5YXKD |
-| M3 nylon standoffs, 10 or 12 mm, with nuts | 1 set | Hang the sensor bar under the front shelf | https://zbotic.in/product-category/mechanical-parts-and-workbench-tools/nuts-bolts-and-spacers/ |
-| Nylon cable ties, 100 mm | 10 | Hold the battery holder and the motors | https://probots.co.in/100mm-length-2-5mm-width-nylon-cable-tie-tag-white.html |
-| Heat shrink tubing set | 1 set | Cover soldered joints | https://zbotic.in/product/colorful-heat-shrink-tubing-insulation-set-168pcs/ |
-| PLA filament, 1.75 mm, 1 kg | 1 | The chassis, only if you print it yourself | https://www.theengineerstore.in/products/1-75mm-natural-pla-filament-1kg |
-| Black PVC electrical tape | 1 roll | The line the robot follows | https://quartzcomponents.com/products/insulation-electrical-tape-black |
-| White foam board, A2 | 1 | The track surface | https://justkraft.com/product/a2-white-foam-board--5mm-thick--1654-x-2339-inches--fb5mm-a2 |
-| Digital multimeter (DT830D) | 1 | Set the buck converter to 5V, check for shorts | https://robocraze.com/products/digital-multimeter |
-| Soldering iron kit (iron, stand, solder, wick) | 1 | Joins wires and header pins | https://robocraze.com/products/noel-7-in-1-soldering-iron-kit-25w-gold |
-| Wire cutter and stripper (included in the soldering kit) | 1 | Prepares the wires | https://robocraze.com/products/noel-7-in-1-soldering-iron-kit-25w-gold |
-| Digital caliper, 150 mm | 1 | Measure every part before finalising the CAD | https://roboway.in/?p=20731 |
-## Circuit Diagram
+## Circuit diagram
 <img width="729" height="455" alt="circuit_diagram" src="https://github.com/user-attachments/assets/0346d820-ff8f-4404-a4d7-b3289c33479e" />
 
-This is a planned wiring diagram. The tool I drew it in shows both big capacitors as 1 uF. The real build uses 470 uF at the motor supply and 100 uF on the 5V line.
+The tool I drew this in only offered 1 uF capacitors, so both big capacitors show as 1 uF. The real build uses 470 uF at the motor supply (driver VM) and 100 uF on the 5V line.
 
-## Pin Map
+## Pin map
 Board: Arduino Nano.
 
 | Arduino pin | Connects to | Purpose |
@@ -86,6 +67,45 @@ Board: Arduino Nano.
 - With the switch off, the buck input and the driver VM should read 0V.
 - Do not plug USB into the Nano while the buck converter is also feeding its 5V pin.
 
+## CAD
+Files are in the `CAD/` folder:
+
+| File | What it is |
+|---|---|
+| `chassis.f3d` | Fusion 360 source with the parameters table |
+| `chassis.step` | Printable chassis only |
+| `chassis_assembly.step` | Chassis plus dummy boxes for the electronics, motors, wheels and battery |
+| `chassis.stl` | Mesh for the slicer |
+
+How the chassis was made:
+1. A dummy box for each part, driven by a parameters table, measured with calipers.
+2. Base plate and motor rails.
+3. Sensor shelf, caster holes, pockets for the Nano and driver, battery strap slots.
+4. Wheels and sensor bar added, interference check shows no overlaps.
+
+<img width="650" height="400" alt="Screenshot 2026-11-09 at 3 22 18 PM" src="https://github.com/user-attachments/assets/ca16a32d-f2d2-44be-b5b8-f57f666948a5" />
+
+<img width="650" height="400" alt="Screenshot 2026-11-09 at 3 23 04 PM" src="https://github.com/user-attachments/assets/82b3c079-711e-41cf-8720-c32c165198f1" />
+
+
+<img width="650" height="400" alt="Screenshot 2026-11-09 at 3 25 26 PM" src="https://github.com/user-attachments/assets/534cea31-0a5f-486c-8649-162f60cb1ebe" />
+
+
+<img width="650" height="400" alt="Screenshot 2026-11-09 at 3 25 55 PM" src="https://github.com/user-attachments/assets/4c664efe-1f33-4ec2-8af6-f183e07e4383" />
+
+<img width="1512" height="921" alt="Screenshot 2026-11-15 at 6 31 28 PM" src="https://github.com/user-attachments/assets/e7759682-b94a-4327-aeeb-04bda3552ccf" />
+
+### What is from GrabCAD
+ 1. The wheels
+ 2. The Motors
+ 3. Battery Holder 
+
+### How parts are attached
+- Motors: held to the rails with cable ties through the rail slots.
+- Caster: 2 x M3 x 10 screws and nuts.
+- Sensor bar: 2 x M3 x 16 screws with nylon standoffs under the front shelf.
+- Nano, driver and battery holder: sit in pockets, battery holder strapped down with cable ties.
+
 ## Assembly guide
 This is the order I plan to build it in. I haven't done it yet, so it may change.
 
@@ -117,28 +137,3 @@ I haven't built it yet, so these are things I expect, not things I have seen.
 
 ## Safety
 Use protected 18650 cells and charge them outside the robot. Take them out if it will sit unused for a long time. Ask an adult to help with soldering and charging.
-
-## CAD Models
-1. Made a dummy box for each part, driven by a parameters table.
-<img width="650" height="400" alt="Screenshot 2026-11-09 at 3 22 18 PM" src="https://github.com/user-attachments/assets/ca16a32d-f2d2-44be-b5b8-f57f666948a5" />
-
-
-2. Base plate and motor rails.
-<img width="650" height="400" alt="Screenshot 2026-11-09 at 3 23 04 PM" src="https://github.com/user-attachments/assets/82b3c079-711e-41cf-8720-c32c165198f1" />
-
-
-3. Sensor shelf, caster holes, pockets for the Nano and driver, battery strap slots.
-
-<img width="650" height="400" alt="Screenshot 2026-11-09 at 3 25 26 PM" src="https://github.com/user-attachments/assets/534cea31-0a5f-486c-8649-162f60cb1ebe" />
-
-
-4. Wheels and sensor bar, interference check with no overlaps.
-
-<img width="650" height="400" alt="Screenshot 2026-11-09 at 3 25 55 PM" src="https://github.com/user-attachments/assets/4c664efe-1f33-4ec2-8af6-f183e07e4383" />
-
-5. Improvised the robot with the help of grabCad
-
-<img width="1512" height="921" alt="Screenshot 2026-11-15 at 6 31 28 PM" src="https://github.com/user-attachments/assets/e7759682-b94a-4327-aeeb-04bda3552ccf" />
-
-
-
